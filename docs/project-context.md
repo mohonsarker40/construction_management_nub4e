@@ -2,43 +2,27 @@
 
 ## Purpose and stack
 
-The repository is a Laravel 9/PHP 8 project intended to grow into a construction management system. It uses Blade templates, Laravel's session-based web authentication, Eloquent, MySQL by default, Sanctum for the stock authenticated API user endpoint, and Vite for frontend asset builds. The admin UI is based on SB Admin 2. The public landing page uses a separate news-style template and static/local frontend assets.
+Laravel 9 application using PHP 8, Blade, MySQL, session-based authentication, and the SB Admin 2 backend theme. The public site uses the existing frontend layout. The construction schema is documented in `mysql.sql`; see [database-context.md](database-context.md).
 
-Dependencies and common commands are defined in `composer.json` and `package.json`. The README describes Composer installation, `.env` setup, key generation, and migrations. No project-specific feature test coverage is present; current tests are Laravel example stubs.
+## Client flat purchase workflow
 
-## Current request flow
+- Admin creates a project with a budget, manager/designer assignments, and flat rows. Each flat is stored in `flats` with its project and price.
+- The assigned Project Manager or Designer can set `actual_end_date` once. After it is set, the completion date form and button are hidden and the server blocks repeat updates.
+- A project can be offered for purchase only when it has a positive budget, at least one recorded project expense, and a completion date.
+- An active role 8 client requests an available flat. `booking_requests` stores its details and review status. After Accountant approval, a linked confirmed record is created in `bookings`.
+- Manager approval is limited to the assigned project and requires budget plus at least one expense. Accountant (role 7) alone verifies and confirms payment.
+- The client must pay the flat's full listed price before the booking can be approved. No later/partial payment entry is offered. Approved payments are reported as income.
+- The public status page searches by the client's phone and email. Client accounts see their own request status, confirmed flat, and payment information on `/client/dashboard`.
+- Project expenses use the existing `expenses` table and cannot exceed project budget. Expense values are project-level, not assigned to individual flats.
 
-- `GET /` → `FrontendController@index` → `resources/views/homepage.blade.php`.
-- `GET /login` renders `Backend/Auth/login.blade.php`; `POST /login` validates email/password and calls Laravel `Auth::attempt()`.
-- Successful login regenerates the session and redirects to the named `dashboard` route. Failed login returns to the form with a `failed` flash message.
-- `/admin` routes are grouped behind the custom `authCheck` middleware. `/admin/` redirects to the dashboard; `/admin/dashboard` renders a static dashboard; `POST /admin/logout` logs out.
-- `routes/api.php` only exposes Laravel's default `GET /api/user` under `auth:sanctum`.
-- The admin sidebar contains many placeholder `href="#"` entries for features that do not yet have routes or controllers.
+## Current routes and code areas
 
-## Main code areas
+- Public purchase and status pages: `FrontendController`, `resources/views/frontend/booking-request.blade.php`, and `resources/views/frontend/request-status.blade.php`.
+- Project, flat, booking approval, expense, and finance report code: `Backend/Booking/BookingWorkflowController` and `resources/views/Backend/bookings/`.
+- Client dashboard: `Backend/Client/ClientDashboardController` and `resources/views/Backend/client-dashboard.blade.php`.
+- Backend controllers live under `app/Http/Controllers/Backend`; Eloquent models are grouped under `app/Models` by feature. Routes are in `routes/web.php`.
+- User authentication uses the existing `users.password_hash` column through `User::getAuthPassword()`.
 
-- `routes/`: web, API, broadcast-channel, and console routes.
-- `app/Http/Controllers/`: public landing controller and backend login/dashboard/role controllers. Most resource methods are empty stubs.
-- `app/Models/`: `User` and `Role` match the authentication/authorization starter domain. Other models (`BlogPost`, `Category`, `Comment`, `Frontend`, `GeneralSetting`, `Login`, `Subscriber`) look like legacy/news-site leftovers and are not wired to current routes.
-- `resources/views/Backend/`: login, static dashboard, shared admin layout/topbar/sidebar, and a standalone template page (`tables.blade.php`).
-- `resources/views/frontend/` and `homepage.blade.php`: public news-template views. Current content is mostly static or placeholder content.
-- `database/`: two migrations (users and roles), initial seeders, and a default factory.
-- `public/Backend/`: SB Admin 2 CSS, JS, SCSS, and images. Frontend assets are referenced from `public/frontend/`.
+## Limits
 
-## Authentication and access notes
-
-`User::getAuthPassword()` maps Laravel's expected password field to `password_hash`. Seeded passwords are hashed with Laravel's `Hash::make()`. `AuthCheckMiddleware` checks only whether a user is logged in; it does not check their role, status, or permissions. Eight role names are seeded, but no role-based route or feature authorization is implemented. The separate `AuthMiddlewareCheck` class is currently unused.
-
-## Known implementation gaps
-
-- Dashboard metrics and charts are hardcoded template/demo values, not database aggregates.
-- Role CRUD methods are empty; project, client, staff, task, milestone, document, supplier, purchasing, inventory, reporting, and transaction workflows do not have corresponding routes/controllers in the current app.
-- The admin navigation reflects planned modules, not functional screens.
-- The current migrations do not create the full `mysql.sql` schema; only users and roles migrations exist, and they do not fully match the SQL definition. See [database-context.md](database-context.md).
-- Legacy content models refer to tables/columns absent from `mysql.sql`; do not assume those tables exist.
-- The README's `php artisan migrate` setup instructions only create the tables represented by the migrations.
-
-## Change orientation
-
-Before implementing a feature, establish whether it belongs to the construction domain in `mysql.sql` or the legacy news-template remnants. For a database feature, inspect all three sources: `mysql.sql`, migrations, and the relevant model/controller. Add migrations and relationships deliberately; do not rely on the SQL dump having been applied. Preserve the existing `password_hash` authentication convention unless changing it is part of the task.
-
+Payment details are entered manually; there is no online payment gateway. The schema migration backfills legacy project flat listings and booking request rows, but the database connection has not been available to run it in this workspace.
