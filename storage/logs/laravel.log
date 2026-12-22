@@ -7371,3 +7371,24 @@ A-120 | 3000000, `projects`.`updated_at` = 2026-11-22 04:58:51 where `id` = 2) a
 #53 /var/www/html/own/construction_management_nub4e/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(16): require_once('...')
 #54 {main}
 "} 
+[2026-12-13 04:12:30] local.ERROR: class@anonymous::loadConfig(): Return value must be of type ?PHPUnit\TextUI\XmlConfiguration\LoadedFromFileConfiguration, PHPUnit\TextUI\XmlConfiguration\Configuration returned {"exception":"[object] (TypeError(code: 0): class@anonymous::loadConfig(): Return value must be of type ?PHPUnit\\TextUI\\XmlConfiguration\\LoadedFromFileConfiguration, PHPUnit\\TextUI\\XmlConfiguration\\Configuration returned at /var/www/html/own/construction_management_nub4e/storage/framework/lsp-6160ae7019fd613a.php:166)
+[stacktrace]
+#0 /var/www/html/own/construction_management_nub4e/storage/framework/lsp-6160ae7019fd613a.php(128): class@anonymous->loadConfig()
+#1 /var/www/html/own/construction_management_nub4e/storage/framework/lsp-6160ae7019fd613a.php(75): class@anonymous->getTestSuites()
+#2 /var/www/html/own/construction_management_nub4e/storage/framework/lsp-6160ae7019fd613a.php(294): class@anonymous->all()
+#3 {main}
+"} 
+[2026-12-21 14:37:15] local.ERROR: class@anonymous::loadConfig(): Return value must be of type ?PHPUnit\TextUI\XmlConfiguration\LoadedFromFileConfiguration, PHPUnit\TextUI\XmlConfiguration\Configuration returned {"exception":"[object] (TypeError(code: 0): class@anonymous::loadConfig(): Return value must be of type ?PHPUnit\\TextUI\\XmlConfiguration\\LoadedFromFileConfiguration, PHPUnit\\TextUI\\XmlConfiguration\\Configuration returned at /var/www/html/own/construction_management_nub4e/storage/framework/lsp-284f4b1f93f3f05e.php:166)
+[stacktrace]
+#0 /var/www/html/own/construction_management_nub4e/storage/framework/lsp-284f4b1f93f3f05e.php(128): class@anonymous->loadConfig()
+#1 /var/www/html/own/construction_management_nub4e/storage/framework/lsp-284f4b1f93f3f05e.php(75): class@anonymous->getTestSuites()
+#2 /var/www/html/own/construction_management_nub4e/storage/framework/lsp-284f4b1f93f3f05e.php(294): class@anonymous->all()
+#3 {main}
+"} 
+[2026-12-22 03:34:35] local.ERROR: class@anonymous::loadConfig(): Return value must be of type ?PHPUnit\TextUI\XmlConfiguration\LoadedFromFileConfiguration, PHPUnit\TextUI\XmlConfiguration\Configuration returned {"exception":"[object] (TypeError(code: 0): class@anonymous::loadConfig(): Return value must be of type ?PHPUnit\\TextUI\\XmlConfiguration\\LoadedFromFileConfiguration, PHPUnit\\TextUI\\XmlConfiguration\\Configuration returned at /var/www/html/own/construction_management_nub4e/storage/framework/lsp-eae4f748963b598e.php:166)
+[stacktrace]
+#0 /var/www/html/own/construction_management_nub4e/storage/framework/lsp-eae4f748963b598e.php(128): class@anonymous->loadConfig()
+#1 /var/www/html/own/construction_management_nub4e/storage/framework/lsp-eae4f748963b598e.php(75): class@anonymous->getTestSuites()
+#2 /var/www/html/own/construction_management_nub4e/storage/framework/lsp-eae4f748963b598e.php(294): class@anonymous->all()
+#3 {main}
+"} 
